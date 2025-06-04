@@ -3,4 +3,4 @@ If you're looking for general information about PlumbBuddy as a player or mod cr
 
 ---
 
-* Runtime Mod Integration
+* [Runtime Mod Integration](Runtime-Mod-Integration)
