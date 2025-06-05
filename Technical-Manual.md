@@ -6,6 +6,13 @@ Runtime Mod Integration first became available in PlumbBuddy 1.5.
 When switched on by a player, Runtime Mod Integration adds and maintains a special `.package` and `.ts4script` file to the player's Mods folder which, together, allow mods to interoperate with PlumbBuddy.
 The ways this can happen are divided into the categories listed below.
 
+## General Types
+Runtime Mod Integration adds some general-purpose types for use by script mods.
+
+### Event
+
+### Eventual
+
 ## Global Manifest
 The global manifest is a snippet PlumbBuddy makes available to mods primarily outlining the manifest mods which are installed.
 It is altered whenever the player installs, updates, or removes a mod while the game is not running.
@@ -33,4 +40,23 @@ except ModuleNotFoundError:
     pass
 ```
 
-#### Launching a Bridged UI
+Interacting with a bridged UI required an instance of the `BridgedUI` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempting to look up one that is *already* being displayed.
+
+`gateway.request_bridged_ui` accepts the following parameters:
+* `script_mod` (`str`) - the script mod from which to load the bridged UI
+  * this can be `None` only when in **UI Bridge Dev Mode** in order to pass a full system path or URL to `ui_root`)
+  * `__file__` is sufficient to indicate the script mod from which to load the bridged UI if you intend to load it from the same script mod file in which your Python is currently running, PlumbBuddy will figure that out; 
+  * you may *also* provide the hex of a SHA 256 Llama Logic Manifest hash for the script mod file from which to load the bridged UI *if* it is manifested
+* `ui_root` (`str`) - the path within the script mod file from which to load the bridged UI
+  * this can also be a full system path or URL, but *only* when in **UI Bridge Dev Mode**
+* `unique_id` (`UUID`) - the UUID you are assigning to this tab to identify it to other gateway participants
+  * if you intend this UI to be contactable by other creators, it's best to hard-code the UUID and invoke its constructor rather than generating a random one
+* `requestor_name` (`str`) - the name of party making the request, to be presented to the player
+* `request_reason` (`str`) - the reason the party is making the request, to be presented to the player
+* `tab_name` (`str`) - the name of the tab for the bridged UI in PlumbBuddy's interface if the request is approved
+* `tab_icon_path` (`str`) - (optional) a path to an icon to be displayed on the bridged UI's tab in PlumbBuddy's interface, inside the `.ts4script` file, relative to `ui_root`
+```python
+from uuid import uuid4
+
+eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'ui', uuid4(), 'Remote REPL', 'You typed the command in the game console to get me to make this request.', 'Remote REPL')
+```
