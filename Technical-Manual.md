@@ -51,7 +51,7 @@ UI Bridge allows script mods to display custom web-based interfaces within Plumb
 Accessing the UI Bridge service is done via the PlumbBuddy API Gateway.
 ```python
 try:
-    from plumbbuddy_proxy.api import gateway, BridgedUi
+    from plumbbuddy_proxy.api import gateway
 except ModuleNotFoundError:
     # either PlumbBuddy is not installed, not running, or Runtime Mod Integration has been disabled by the player
     # handling this is the mod's responsibility, unfortunately
@@ -74,7 +74,7 @@ Interacting with a bridged UI required an instance of the `BridgedUI` class, for
 * `tab_name` (`str`) - the name of the tab for the bridged UI in PlumbBuddy's interface if the request is approved
 * `tab_icon_path` (`str`) - (optional) a path to an icon to be displayed on the bridged UI's tab in PlumbBuddy's interface, inside the `.ts4script` file, relative to `ui_root`
 ```python
-from plumbbuddy_proxy.api import gateway, BridgedUi
+from plumbbuddy_proxy.api import gateway
 from uuid import uuid4
 
 eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'online-banking-ui', uuid4(), 'SNBank', 'Your Sim used the Online Banking Interation on a computer.', 'Online Banking', 'snb_online_banking_logo.png')
@@ -83,8 +83,39 @@ eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'online-banking-ui', 
 `gateway.lookup_bridged_ui` accepts the following parameters:
 * `unique_id` (`UUID`) - the UUID for the tab of the bridged UI
 ```python
-from plumbbuddy_proxy.api import gateway, BridgedUi
+from plumbbuddy_proxy.api import gateway
 from uuid import UUID
 
 eventual_bridged_ui = gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b'))
+```
+
+Either way you're trying to get a bridged UI instance, you need to provide callbacks to the ``Eventual[BridgedUi]` the gateway handed back:
+```python
+from plumbbuddy_proxy.api import PlumbBuddyNotConnectedError, ScriptModNotFoundError, IndexNotFoundError, PlayerDeniedRequestError, BridgedUiNotFoundError
+
+def result_callback(bridged_ui):
+    # bridged_ui is the actual reference, might want to put that somewhere for safekeeping!
+    pass
+
+def fault_callback(fault):
+    if isinstance(fault, PlumbBuddyNotConnectedError):
+        # whoops, Brittney shutdown PlumbBuddy while the game was running
+        pass
+    elif isinstance(fault, ScriptModNotFoundError):
+        # couldn't find the script mod file you wanted to load that bridged UI from
+        pass
+    elif isinstance(fault, IndexNotFoundError):
+        # couldn't find "index.html" inside the script mod file and at the UI root path you indicated
+        pass
+    elif isinstance(fault, PlayerDeniedRequestError):
+        # Brittney decided to click the cancel button on that confirmation dialog, sorry
+        pass
+    elif isinstance(fault, BridgedUiNotFoundError):
+        # your look-up didn't yield any currently loaded bridged UIs
+        pass
+    else
+        # ???
+        pass
+
+eventual_bridged_ui.then(result_callback, fault_callback)
 ```
