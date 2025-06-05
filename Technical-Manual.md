@@ -58,7 +58,7 @@ except ModuleNotFoundError:
     pass
 ```
 
-Interacting with a bridged UI required an instance of the `BridgedUI` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempting to look up one that is *already* being displayed.
+Interacting with a bridged UI required an instance of the `BridgedUi` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempting to look up one that is *already* being displayed.
 
 `gateway.request_bridged_ui` accepts the following parameters:
 * `script_mod` (`str`) - the script mod from which to load the bridged UI
@@ -139,3 +139,25 @@ def _on_online_banking_ui_announcement(announcement):
 
 _bridged_ui.announcement.add_listener(_on_online_banking_ui_announcement)
 ```
+
+### Use within Bridged UIs
+Bridged UIs have their own gateway instances (`window.gateway`) injected by the native web view into their pages as they're loaded.
+Because JavaScript already provides `Promise`, the gateway and its types will give you those for asynchronous operations.
+
+However, there is a mirrored `Event` type also injected into your bridged UI since the gateway and its types are not DOM elements and can't use their event scheme.
+The methods of events are:
+* `addListener`: accepts a single `function` which will be invoked when the event occurs, including whatever associated data there may be
+* `removeListener`: accepts a single `function`, attempting to remove it from the list of callbacks for the event, returning a `bool` to indicate whether that occurred or not
+
+The gateway has the following methods, mirroring the ones available to script mods:
+* `lookUpBridgedUi`: when awaited, either returns a `BridgedUi` or throws `BridgedUiNotFoundError`
+* `requestBridgedUi`: when awaited, either returns a `BridgedUi` or throws `ScriptModNotFoundError`, `IndexNotFoundError`, or `PlayerDeniedRequestError`
+
+`BridgedUi` references within bridged UIs are identical to those within script mods, except that all members use camelCase instead of lower_snake_case.
+Bridged UIs can get references to themselves and call their own methods, such as to close themselves.
+
+In addition, the gateway in a bridged UI provides the following methods:
+* `announce`: accepts a single parameter of any type (as long as it can legally be passed to [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)), dispatching the `announcement` event on all references to the bridged UI
+
+Finally, bridged UI gateways provide the following events unique to bridged UIs:
+* `dataReceived`: dispatched whenever a mod or another component with a reference to this bridged UI sends data to it
