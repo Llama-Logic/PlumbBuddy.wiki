@@ -89,7 +89,7 @@ from uuid import UUID
 eventual_bridged_ui = gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b'))
 ```
 
-Either way you're trying to get a bridged UI reference, you need to provide callbacks to the ``Eventual[BridgedUi]` the gateway handed back:
+Either way you're trying to get a bridged UI reference, you need to provide callbacks to the `Eventual[BridgedUi]` the gateway handed back:
 ```python
 from plumbbuddy_proxy.api import PlumbBuddyNotConnectedError, ScriptModNotFoundError, IndexNotFoundError, PlayerDeniedRequestError, BridgedUiNotFoundError
 
