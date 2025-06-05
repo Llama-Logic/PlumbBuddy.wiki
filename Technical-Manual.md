@@ -6,7 +6,7 @@ Runtime Mod Integration first became available in PlumbBuddy 1.5.
 When switched on by a player, Runtime Mod Integration adds and maintains a special `.package` and `.ts4script` file to the player's Mods folder which, together, allow mods to interoperate with PlumbBuddy.
 The ways this can happen are divided into the categories listed below.
 
-## General Types
+## General-Purpose Types
 Runtime Mod Integration adds some general-purpose types for use by script mods.
 
 ### Event
@@ -74,7 +74,17 @@ Interacting with a bridged UI required an instance of the `BridgedUI` class, for
 * `tab_name` (`str`) - the name of the tab for the bridged UI in PlumbBuddy's interface if the request is approved
 * `tab_icon_path` (`str`) - (optional) a path to an icon to be displayed on the bridged UI's tab in PlumbBuddy's interface, inside the `.ts4script` file, relative to `ui_root`
 ```python
+from plumbbuddy_proxy.api import gateway, BridgedUi
 from uuid import uuid4
 
-eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'ui', uuid4(), 'Remote REPL', 'You typed the command in the game console to get me to make this request.', 'Remote REPL')
+eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'online-banking-ui', uuid4(), 'SNBank', 'Your Sim used the Online Banking Interation on a computer.', 'Online Banking', 'snb_online_banking_logo.png')
+```
+
+`gateway.lookup_bridged_ui` accepts the following parameters:
+* `unique_id` (`UUID`) - the UUID for the tab of the bridged UI
+```python
+from plumbbuddy_proxy.api import gateway, BridgedUi
+from uuid import UUID
+
+eventual_bridged_ui = gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b'))
 ```
