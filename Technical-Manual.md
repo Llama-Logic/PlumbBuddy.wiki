@@ -128,3 +128,14 @@ Once you have a bridged UI reference, there are three methods available to you:
 Bridged UI references also have two events:
 * `announcement` (`Event[Any]`): dispatched whenever the bridged UI makes an announcement to send data to mods or other components
 * `destroyed`  (`Event[None]`): dispatched whenever the bridged UI has been unloaded (whether because a mod or component has closed it, or the player has)
+
+Here's an example of an announcement being handled:
+```python
+def _on_online_banking_ui_announcement(announcement):
+    # a JavaScript object like { type: 'account_transfer' } is going to come across as a dict
+    if announcement['type'] == 'account_transfer':
+        # move that money around
+        pass
+
+_bridged_ui.announcement.add_listener(_on_online_banking_ui_announcement)
+```
