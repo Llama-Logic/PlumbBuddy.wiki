@@ -15,4 +15,9 @@ The full description of the contents of the snippet are available in [the Llama 
 *Note: Not yet implemented.*
 
 ## UI Bridge
-*Note: Not yet implemented.*
+UI Bridge allows script mods to display custom web-based interfaces within PlumbBuddy itself which have a connection to the running game.
+
+### Limitations
+* The files for a bridged UI must be stored within a script mod file the player has installed.
+* The player must grant consent for a bridged UI to be displayed which may be revoked at any time.
+* Bridged UIs are blocked from accessing the player's computer or the internet (although they can communicate with mods and other Runtime Mod Integration services).
