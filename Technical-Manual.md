@@ -7,7 +7,12 @@ When switched on by a player, Runtime Mod Integration adds and maintains a speci
 The ways this can happen are divided into the categories listed below.
 
 ## Global Manifest
+The global manifest is a snippet PlumbBuddy makes available to mods primarily outlining the manifest mods which are installed.
+It is altered whenever the player installs, updates, or removes a mod while the game is not running.
+The full description of the contents of the snippet are available in [the Llama Logic Packages library documentation](https://llama-logic.github.io/LlamaLogic/packages/LlamaLogic.Packages.Models.GlobalManifest.GlobalModsManifestModel.html).
 
 ## Relational Data Storage
+*Note: Not yet implemented.*
 
 ## UI Bridge
+*Note: Not yet implemented.*
