@@ -58,7 +58,7 @@ except ModuleNotFoundError:
     pass
 ```
 
-Interacting with a bridged UI required an instance of the `BridgedUi` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempting to look up one that is *already* being displayed.
+Interacting with a bridged UI requires an instance of the `BridgedUi` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempting to look up one that is *already* being displayed.
 
 `gateway.request_bridged_ui` accepts the following parameters:
 * `script_mod` (`str`) - the script mod from which to load the bridged UI
