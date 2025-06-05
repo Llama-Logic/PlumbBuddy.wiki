@@ -119,3 +119,8 @@ def fault_callback(fault):
 
 eventual_bridged_ui.then(result_callback, fault_callback)
 ```
+
+Once you have a bridged UI reference, there are three methods available to you:
+* `close`: closes the bridged UI in PlumbBuddy
+* `focus`: focuses the bridged UI in PlumbBuddy
+* `send_data`: accepts a single parameter of `Any` type (must be something which can legally be passed to [json.dumps](https://docs.python.org/3.7/library/json.html#json.dumps))
