@@ -123,4 +123,8 @@ eventual_bridged_ui.then(result_callback, fault_callback)
 Once you have a bridged UI reference, there are three methods available to you:
 * `close`: closes the bridged UI in PlumbBuddy
 * `focus`: focuses the bridged UI in PlumbBuddy
-* `send_data`: accepts a single parameter of `Any` type (must be something which can legally be passed to [json.dumps](https://docs.python.org/3.7/library/json.html#json.dumps))
+* `send_data`: accepts a single parameter of `Any` type (must be something which can legally be passed to [json.dumps](https://docs.python.org/3.7/library/json.html#json.dumps)), sending it to the bridged UI
+  
+Bridged UI references also have two events:
+* `announcement` (`Event[Any]`): dispatched whenever the bridged UI makes an announcement to send data to mods or other components
+* `destroyed`  (`Event[None]`): dispatched whenever the bridged UI has been unloaded (whether because a mod or component has closed it, or the player has)
