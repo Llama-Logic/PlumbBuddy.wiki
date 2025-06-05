@@ -22,6 +22,15 @@ UI Bridge allows script mods to display custom web-based interfaces within Plumb
 * The player must grant consent for a bridged UI to be displayed which may be revoked at any time.
 * Bridged UIs are blocked from accessing the player's computer or the internet (although they can communicate with mods and other Runtime Mod Integration services).
 
-### Using a Bridged UI from a Script Mod
+### Use within Script Mods
+Accessing the UI Bridge service is done via the PlumbBuddy API Gateway.
+```python
+try:
+    from plumbbuddy_proxy.api import gateway, BridgedUi
+except ModuleNotFoundError:
+    # either PlumbBuddy is not installed, not running, or Runtime Mod Integration has been disabled by the player
+    # handling this is the mod's responsibility, unfortunately
+    pass
+```
 
 #### Launching a Bridged UI
