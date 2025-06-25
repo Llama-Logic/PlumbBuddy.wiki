@@ -84,3 +84,47 @@ Each record set is an instance of the `RelationalDataStorageQueryRecordSet` clas
 | Python: `field_names` (`Sequence[str]`)<br />Bridged UI: `fieldNames` (`Array<String>`) | Gets the names of the fields of the record set
 | Python: `records` (`Sequence[Tuple]`)<br />Bridged UI: `records` (`Array<Array<Object>>`) | Gets the records of the record set
 
+## Example
+```python
+from plumbbuddy_proxy.api import gateway
+from plumbbuddy_proxy.asynchronous import listen_for
+from uuid import UUID
+
+database = gateway.get_relational_data_storage(UUID('032d952d-ae07-4072-8cd9-61820a010ed5'), True)
+
+@listen_for(database.query_completed)
+def handle_query_completed(results):
+    # could also global in query_id here or have added it to a list or dict or something
+    if results.tag == 'get the housholds with more than three members in reverse alphabetical order':
+        # results.record_sets[0] will be a sequence of two-length tuples, one per household
+        pass
+
+query_id = database.execute('SELECT h.Id, h.Name FROM Households h LEFT JOIN Sims s ON s.HouseholdId = h.Id GROUP BY h.Id, h.Name HAVING COUNT(s.Id) > 3 ORDER BY h.Name DESC', 'get the housholds with more than three members in reverse alphabetical order')
+```
+
+```javascript
+const database = gateway.getRelationalDataStorage('032d952d-ae07-4072-8cd9-61820a010ed5', true);
+
+database.queryCompleted.addListener(results => {
+    if (results.tag === 'get the housholds with more than three members in reverse alphabetical order') {
+        // results.recordSets[0] will be an array of two-length of arrays, one per household
+    }
+});
+
+const queryId = database.execute('SELECT h.Id, h.Name FROM Households h LEFT JOIN Sims s ON s.HouseholdId = h.Id GROUP BY h.Id, h.Name HAVING COUNT(s.Id) > 3 ORDER BY h.Name DESC', 'get the housholds with more than three members in reverse alphabetical order');
+```
+
+# Advanced Topics
+
+## Using RDS as IPC
+The `execute` method of a `RelationalDataStorage` is synchronous (does not return an `Eventual` in Python or `Promise` in JavaScript) deliberately.
+This is because the `Event` is dispatched whether or not your component or mod called `execute` for the database to begin with.
+
+*This can be useful*, not only as a means of interprocess communication between a mod and its bridged UI, but also between mods.
+Creators are free to come to their own agreements about what RDS databases they'd like to share, how those databases are schematically defined, and how the tags are structured by the mod(s) responsible for managing their data.
+Other mods can leverage understanding of these agreements to great potential.
+
+## Binary Data
+RDS databases are SQLite databases behind the scenes.
+This means they have its `BINARY` data type for use in columns and query parameters.
+The `execute` method of `RelationalDataStorage` and the `RelationalDataStorageQueryRecordSet` will account for your desire to store and work with binary data automatically and efficiently so long as you observe the proper in-language paradigm when specifying it. In Python, this means providing and expecting the [`bytes`](https://docs.python.org/3.7/library/stdtypes.html#bytes) type, and in a bridged UI, the [`Uint8Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) type.

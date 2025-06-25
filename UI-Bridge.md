@@ -84,7 +84,7 @@ def request_bridged_ui_continuation(bridged_ui, fault):
 ### Example
 ```python
 from plumbbuddy_proxy.api import gateway, PlumbBuddyNotConnectedError, BridgedUiNotFoundError
-from plumbbuddy_proxy.api import gateway
+from plumbbuddy_proxy.asynchronous import await_for
 from uuid import UUID
 
 @await_for(gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b')))
