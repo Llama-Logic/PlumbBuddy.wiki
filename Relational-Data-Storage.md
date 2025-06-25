@@ -1,4 +1,76 @@
-Relational Data Storage provides script mods (and [bridged UIs](UI-Bridge)) with robust, persistent access to native relational databases, enabling them to store, query, and manage structured data using standard SQL.
+Relational Data Storage (RDS) provides script mods (and [bridged UIs](UI-Bridge)) with robust, persistent access to native relational databases, enabling them to store, query, and manage structured data using standard SQL.
 This system is designed for mods that require more complex data handling than what is feasible with in-memory structures or ad hoc file persistence, without burdening creators with file management, save file manipulation, and most importantly slowing down the simulation.
 
-*Relational Data Storage is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
+*RDS is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
+
+# Database Scope & Identification
+There are two possible scopes an RDS may have:
+* **Global**: the save the player is currently playing is irrelevant, the database is the same
+* **Save-Specific**: the save the player is currently playing *is critically relevant*, and the database is inexorably tied to it
+
+All RDS databases are identified using the combination of one of the two above scopes and a [UUID](https://docs.python.org/3.7/library/uuid.html#uuid.UUID), the module for latter having been made available by Maxis in The Sims 4.
+
+# Connections
+Interacting with an RDS database requires an instance of the `RelationalDataStorage` class, for which there is a method the `gateway` object which accepts the UUID and whether the database is save-specific as a boolean.
+
+Python example:
+```python
+from plumbbuddy_proxy.api import gateway
+from uuid import UUID
+
+# this database is save-specific
+database = gateway.get_relational_data_storage(UUID('032d952d-ae07-4072-8cd9-61820a010ed5'), True)
+```
+
+JavaScript example in a bridged UI:
+```javascript
+// this database is save-specific
+const database = gateway.getRelationalDataStorage('032d952d-ae07-4072-8cd9-61820a010ed5', true);
+```
+
+Instances of this class encapsulate a connection to an RDS database and are synchronously returned to you (you do not need to await this gateway method).
+
+## Scope & Identification Properties
+`RelationalDataStorage` objects have properties that provide the UUID and scope of the database they are encapsulating:
+* In Python:
+  * `unique_id` (`UUID`)
+  * `is_save_specific` (`bool`)
+* In bridged UIs:
+  * `uniqueId` (`String`)
+  * `isSaveSpecific` (`Boolean`)
+
+# Executing Queries
+`RelationalDataStorage` objects have an `execute` method which executes a SQL query against the database.
+This method accepts the SQL query as a string, an optional tag string for mod and component use, and an optional parameters map ()`dict` in Python / `object` in a bridged UI) for parameters in the SQL query.
+This method returns a `UUID` in Python or a `String` in a bridged UI, in either case, a UUID which was generated just for this particular query so that it can be uniquely identified later.
+
+Python example:
+```python
+query_id = database.execute('INSERT INTO Sims (FirstName, LastName) VALUES (@first_name, @last_name);', 'insert bella', { '@first_name': 'Bella', '@last_name', 'Goth' })
+```
+
+JavaScript example in a bridged UI:
+```javascript
+const queryId = database.execute('INSERT INTO Sims (FirstName, LastName) VALUES (@first_name, @last_name);', 'insert bella', { '@first_name': 'Bella', '@last_name', 'Goth' });
+```
+
+***Note**: While you can just concatenate values into the SQL string yourself, you are highly encouraged to use the parameters map since this will protect you from SQL injection vulnerabilities which may be accidentally (or intentionally) invoked by players.*
+
+Calling `execute` does not *immediately* execute your query, but instead dispatches a request for it to be executed.
+This ensures that processing your query does not impact the performance of The Sims 4.
+Getting the results of executing your query is explained in the next section.
+
+# Receiving Query Results
+`RelationalDataStorage` objects have an `Event` property (in Python: `query_completed` / in a bridged UI: `queryCompleted`) that is dispatched when the results of a query which was executed against the database for them has been completed and the results are available.
+The data passed to handlers of this event are instances of the `RelationalDataStorageQueryCompletedEventData` class.
+
+## Properties
+| Python | Bridged UI | Description |
+|-|-|-|
+| `error_code` (`int`) | `errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
+| `error_message` (`str`) | `errorMessage` (`String`) | Gets the message of the error if one was raised; otherwise, `None`/`null`
+| `execution_time` ([`timedelta`](https://docs.python.org/3.7/library/datetime.html?highlight=timedelta#datetime.timedelta)) | `executionSeconds` (`Number`) | Gets the duration of time for which the query was executing
+| `extended_error_code` (`int`) | `extendedErrorCode` (`Number`) |  Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html#extrc); `-1` if another type of error occured; otherwise, `0`
+| `query_id` (`str`) | `queryId` (`String`) | Gets the UUID which was assigned to the query when execute was called on the connection
+| `record_sets` (`Sequence[RelationalDataStorageQueryRecordSet]`) | `recordSets` (`Array<RelationalDataStorageQueryRecordSet>`) | Gets the record sets resulting from the query
+| `tag` (`str`) | `tag` (`String`) | Gets the tag string if one was provided when execute was called on the connection; otherwise, `None`/`null`

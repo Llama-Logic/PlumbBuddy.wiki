@@ -20,6 +20,7 @@ except ModuleNotFoundError:
     pass
 ```
 
+All bridged UI tabs are identified with their own [UUID](https://docs.python.org/3.7/library/uuid.html#uuid.UUID), the module for which has been made available by Maxis in The Sims 4.
 Interacting with a bridged UI requires an instance of the `BridgedUi` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempt to look up one that is *already* being displayed.
 Both of these methods return an `Eventual[BridgedUI]` (see: [Asynchronous Utilities](Asynchronous-Utilities)).
 
