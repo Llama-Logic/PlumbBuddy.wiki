@@ -142,3 +142,5 @@ In addition, the gateway in a bridged UI provides the following methods:
 
 Finally, bridged UI gateways provide the following events unique to bridged UIs:
 * `dataReceived`: dispatched whenever a mod or another component with a reference to this bridged UI sends data to it
+
+***Important**: If **UI Bridge Dev Mode** is enabled, WebView2 Dev Tools in Windows will be accessible via the F12 key and access to the bridged UI tab via Safari Web Inspector will be granted in macOS.*
