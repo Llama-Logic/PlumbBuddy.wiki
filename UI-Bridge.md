@@ -133,7 +133,7 @@ The methods of events are:
 * `removeListener`: accepts a single `function`, attempting to remove it from the list of callbacks for the event, returning a `bool` to indicate whether that occurred or not
 
 The gateway has the following methods, mirroring the ones available to script mods:
-* `getRelationalDataStorage`: returns a `RelationalDataStorage`
+* `getRelationalDataStorage`: returns a `RelationalDataStorage` (see: [Relational Data Storage](Relational-Data-Storage))
 * `lookUpBridgedUi`: when awaited, either returns a `BridgedUi` or throws `BridgedUiNotFoundError`
 * `requestBridgedUi`: when awaited, either returns a `BridgedUi` or throws `ScriptModNotFoundError`, `IndexNotFoundError`, `PlayerDeniedRequestError`, or `InvalidHostNameError`
 
