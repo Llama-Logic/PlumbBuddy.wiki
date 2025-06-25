@@ -145,7 +145,7 @@ In addition, the gateway in a bridged UI provides the following methods:
 * `foregroundGame`: causes PlumbBuddy to attempt bring the game to the foreground of the user's desktop, which will work if it, itself, in the foreground
 * `uuid4`: generates a random UUID
   
-*Note: Unfortunately, the native `crypto.randomUUID()` is not consistently available in all native web views PlumbBuddy may display on all platforms. However, `gateway.uuid4()` will *always* work.*
+*Note: Unfortunately, the built-in `crypto.randomUUID()` is not consistently available in all native web views PlumbBuddy may display on all platforms. However, `gateway.uuid4()` will *always* work.*
 
 Finally, bridged UI gateways provide the following events unique to bridged UIs:
 * `dataReceived`: dispatched whenever a mod or another component with a reference to this bridged UI sends data to it
