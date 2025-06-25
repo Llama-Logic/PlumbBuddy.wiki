@@ -65,9 +65,9 @@ Getting the results of executing your query is explained in the next section.
 The data passed to handlers of this event are instances of the `RelationalDataStorageQueryCompletedEventData` class.
 
 ## Properties
-| Python | Bridged UI | Description |
-|-|-|-|
-| `error_code` (`int`) | `errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
+| Property | Description |
+|-|-|
+| `error_code` (`int`)<br />`errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
 | `error_message` (`str`) | `errorMessage` (`String`) | Gets the message of the error if one was raised; otherwise, `None`/`null`
 | `execution_time` ([`timedelta`](https://docs.python.org/3.7/library/datetime.html?highlight=timedelta#datetime.timedelta)) | `executionSeconds` (`Number`) | Gets the duration of time for which the query was executing
 | `extended_error_code` (`int`) | `extendedErrorCode` (`Number`) |  Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html#extrc); `-1` if another type of error occured; otherwise, `0`
