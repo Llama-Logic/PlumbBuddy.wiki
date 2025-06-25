@@ -118,7 +118,7 @@ const queryId = database.execute('SELECT h.Id, h.Name FROM Households h LEFT JOI
 
 ## Using RDS as IPC
 The `execute` method of a `RelationalDataStorage` object is synchronous (does not return an `Eventual` in Python or `Promise` in JavaScript) deliberately.
-This is because the `Event` is dispatched whether or not your component or mod called `execute` for the database to begin with.
+This is because the query completed `Event` is dispatched whether or not your component or mod called `execute` for the database to begin with.
 
 *This can be useful*, not only as a means of interprocess communication between a mod and its bridged UI, but also between mods.
 Creators are free to come to their own agreements about what RDS databases they'd like to share, how those databases are schematically defined, and how the tags are structured by the mod(s) responsible for managing their data.
