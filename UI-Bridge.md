@@ -1,53 +1,13 @@
-This wiki contains technical information about PlumbBuddy and working with its more advanced features, typically as a developer or mod creator.
-If you're looking for general information about PlumbBuddy as a player or mod creator, please refer to [the text guides available on the main website](https://plumbbuddy.app/text-guides).
-
-# Runtime Mod Integration
-Runtime Mod Integration first became available in PlumbBuddy 1.5.
-When switched on by a player, Runtime Mod Integration adds and maintains a special `.package` and `.ts4script` file to the player's Mods folder which, together, allow mods to interoperate with PlumbBuddy.
-The ways this can happen are divided into the categories listed below.
-
-## General-Purpose Types
-Runtime Mod Integration adds some general-purpose types for use by script mods.
-
-### Event
-Objects of this type accept callbacks from script mods which will be executed whenever the event for which they are named occurs.
-Thank goodness no one has to inject, am I right?
-
-All objects of type `Event(Generic[T])` have two methods:
-* `add_listener`: accepts a single `Callable[[T], None]`, which will be invoked when the event occurs, including whatever associated data there may be (`T`)
-* `remove_listener`: accepts a single `Callable[[T], None]`, attempting to remove it from the list of callbacks for the event, returning a `bool` to indicate whether that occurred or not
-
-### Eventual
-Although Maxis didn't include `Future`, that doesn't mean we can afford to block, hence: `Eventual(Generic[T])`.
-Structured a bit more like a JavaScript promise (and not supporting async/await since the game doesn't know how to handle that), you may instead call the `then` method of an `Eventual(Generic[T])` whenever we hand you one.
-It has two parameters:
-* `result_callback` (`Callable[[Optional[T]], None]`) - when whatever operation the `Eventual(Generic[T])` represents is complete, this callback will be invoked with the result of the operation
-* `fault_callback` (`Callable[[BaseException], None]`, optional) - if and when whatever operation the `Eventual(Generic[T])` represents runs into an irreconcilable problem (the kind which would have resulted in a `raise` in synchronous code), this callback will be invoked with whatever we're throwing at you (sorry)
-
-`Eventual(Generic[T])` also has a number of convenience properties (although you really shouldn't use them as an excuse to poll and *not* provide callbacks):
-* `fault` (`Optional[BaseException]`) - if something did go wrong, this is what it was
-* `has_result` (`bool`) - gets whether the `result` property has been populated
-* `is_complete` (`bool`) - gets whether the `Eventual(Generic[T])` has run its course (one way, *or another*)
-* `is_faulted` (`bool`) - gets whether something went wrong
-* `result` (`Optional[T]`) - the result if it has been determined at this point; otherwise, `None`
-
-## Global Manifest
-The global manifest is a snippet PlumbBuddy makes available to mods primarily outlining the manifest mods which are installed.
-It is altered whenever the player installs, updates, or removes a mod while the game is not running.
-The full description of the contents of the snippet are available in [the Llama Logic Packages library documentation](https://llama-logic.github.io/LlamaLogic/packages/LlamaLogic.Packages.Models.GlobalManifest.GlobalModsManifestModel.html).
-
-## Relational Data Storage
-*Note: Not yet implemented.*
-
-## UI Bridge
 UI Bridge allows script mods to display custom web-based interfaces within PlumbBuddy itself which have a connection to the running game.
 
-### Limitations
+*UI Bridge is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
+
+# Limitations
 * The files for a bridged UI must be stored within a script mod file the player has installed.
 * The player must grant consent for a bridged UI to be displayed which may be revoked at any time.
 * Bridged UIs are blocked from accessing the player's computer or the internet (although they can communicate with mods and other Runtime Mod Integration services).
 
-### Use within Script Mods
+# Use within Script Mods
 Accessing the UI Bridge service is done via the PlumbBuddy API Gateway.
 ```python
 try:
@@ -140,7 +100,7 @@ def _on_online_banking_ui_announcement(announcement):
 _bridged_ui.announcement.add_listener(_on_online_banking_ui_announcement)
 ```
 
-### Use within Bridged UIs
+# Use within Bridged UIs
 Bridged UIs have their own gateway instances (`window.gateway`) injected by the native web view into their pages as they're loaded.
 Because JavaScript already provides `Promise`, the gateway and its types will give you those for asynchronous operations.
 
