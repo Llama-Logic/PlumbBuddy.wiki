@@ -3,7 +3,7 @@ When switched on by the player in Settings, Runtime Mod Integration adds and mai
 The features this enables in turn are listed below.
 
 # Asynchronous Utilities
-[Asyncronous Utilities](Asynchronous-Utilities) allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4.
+[Asyncronous Utilities](Asynchronous-Utilities) allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4 and to subscibe to be notified of various events occurring if/when they do.
 
 # Global Manifest
 The global manifest is a snippet PlumbBuddy makes available to mods primarily outlining the manifest mods which are installed.
@@ -11,7 +11,10 @@ It is altered whenever the player installs, updates, or removes a mod while the 
 The full description of the contents of the snippet are available in [the Llama Logic Packages library documentation](https://llama-logic.github.io/LlamaLogic/packages/LlamaLogic.Packages.Models.GlobalManifest.GlobalModsManifestModel.html).
 
 # Relational Data Storage
-[Relational Data Storage](Relational-Data-Storage) allows script mods and [bridged UIs](UI-Bridge) to access a full relational database engine running in native code.
+[Relational Data Storage](Relational-Data-Storage) provides script mods (and [bridged UIs](UI-Bridge)) with robust, persistent access to native relational databases, enabling them to store, query, and manage structured data using standard SQL.
+This system is designed for mods that require more complex data handling than what is feasible with in-memory structures or ad hoc file persistence, without burdening creators with file management, save file manipulation, and most importantly slowing down the simulation.
 
 # UI Bridge
-[UI Bridge](UI-Bridge) allows script mods to display custom web-based interfaces within PlumbBuddy itself which have a connection to the running game.
+The [UI Bridge](UI-Bridge) allows script mods in The Sims 4 to present interactive user interfaces from within the PlumbBuddy desktop application.
+These UIs are defined using standard web technologies (HTML, JavaScript, CSS) and are bundled within `.ts4script` files.
+When authorized by the player, PlumbBuddy renders the bridged UI in a native web view running in its own process that cannot access the internet, but can engage in two-way communication with the gateway, similarly to how script mods can.

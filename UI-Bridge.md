@@ -1,6 +1,8 @@
-UI Bridge allows script mods to display custom web-based interfaces within PlumbBuddy itself which have a connection to the running game.
+The UI Bridge allows script mods in The Sims 4 to present interactive user interfaces from within the PlumbBuddy desktop application.
+These UIs are defined using standard web technologies (HTML, JavaScript, CSS) and are bundled within `.ts4script` files.
+When authorized by the player, PlumbBuddy renders the bridged UI in a native web view running in its own process that cannot access the internet, but can engage in two-way communication with the gateway, similarly to how script mods can.
 
-*UI Bridge is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
+*The UI Bridge is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
 
 # Limitations
 * The files for a bridged UI must be stored within a script mod file the player has installed.

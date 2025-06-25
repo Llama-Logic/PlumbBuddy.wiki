@@ -1,4 +1,4 @@
-Asyncronous Utilities allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4.
+Asyncronous Utilities allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4 and to subscibe to be notified of various events occurring if/when they do.
 
 *Asyncronous Utilities are a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
 
