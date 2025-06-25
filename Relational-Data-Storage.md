@@ -61,10 +61,12 @@ This ensures that processing your query does not impact the performance of The S
 Getting the results of executing your query is explained in the next section.
 
 # Receiving Query Results
-`RelationalDataStorage` objects have an `Event` property (in Python: `query_completed` / in a bridged UI: `queryCompleted`) that is dispatched when the results of a query which was executed against the database for them has been completed and the results are available.
-The data passed to handlers of this event are instances of the `RelationalDataStorageQueryCompletedEventData` class.
+`RelationalDataStorage` objects have an `Event` (see: [Asynchronous Utilities](Asynchronous-Utilities)) property (in Python: `query_completed` / in a bridged UI: `queryCompleted`) that is dispatched when the results of a query which was executed against the database for them has been completed and the results are available.
 
-## Properties
+
+## RelationalDataStorageQueryCompletedEventData
+The data passed to handlers of the query completed event are instances of the `RelationalDataStorageQueryCompletedEventData` class.
+
 | Property | Description |
 |-|-|
 | Python: `error_code` (`int`)<br />Bridged UI: `errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
@@ -74,3 +76,5 @@ The data passed to handlers of this event are instances of the `RelationalDataSt
 | Python: `query_id` (`str`)<br />Bridged UI: `queryId` (`String`) | Gets the UUID which was assigned to the query when execute was called on the connection
 | Python: `record_sets` (`Sequence[RelationalDataStorageQueryRecordSet]`)<br />Bridged UI: `recordSets` (`Array<RelationalDataStorageQueryRecordSet>`) | Gets the record sets resulting from the query
 | Python: `tag` (`str`)<br />Bridged UI: `tag` (`String`) | Gets the tag string if one was provided when execute was called on the connection; otherwise, `None`/`null`
+
+## RelationalDataStorageQueryRecordSet
