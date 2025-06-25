@@ -63,7 +63,6 @@ Getting the results of executing your query is explained in the next section.
 # Receiving Query Results
 `RelationalDataStorage` objects have an `Event` (see: [Asynchronous Utilities](Asynchronous-Utilities)) property (in Python: `query_completed` / in a bridged UI: `queryCompleted`) that is dispatched when the results of a query which was executed against the database for them has been completed and the results are available.
 
-
 ## RelationalDataStorageQueryCompletedEventData
 The data passed to handlers of the query completed event are instances of the `RelationalDataStorageQueryCompletedEventData` class.
 
@@ -78,3 +77,10 @@ The data passed to handlers of the query completed event are instances of the `R
 | Python: `tag` (`str`)<br />Bridged UI: `tag` (`String`) | Gets the tag string if one was provided when execute was called on the connection; otherwise, `None`/`null`
 
 ## RelationalDataStorageQueryRecordSet
+Each record set is an instance of the `RelationalDataStorageQueryRecordSet` class.
+
+| Property | Description |
+|-|-|
+| Python: `field_names` (`Sequence[str]`)<br />Bridged UI: `fieldNames` (`Array<String>`) | Gets the names of the fields of the record set
+| Python: `records` (`Sequence[Tuple]`)<br />Bridged UI: `records` (`Array<Array<Object>>`) | Gets the records of the record set
+
