@@ -143,11 +143,11 @@ Bridged UIs can get references to themselves and call their own methods, such as
 In addition, the gateway in a bridged UI provides the following methods:
 * `announce`: accepts a single parameter of any type (as long as it can legally be passed to [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)), dispatching the `announcement` event on all references to the bridged UI
 * `foregroundGame`: causes PlumbBuddy to attempt bring the game to the foreground of the user's desktop, which will work if it, itself, in the foreground
-* `uuid4`: generates a random UUID [^1]
+* `uuid4`: generates a random UUID
+  
+*Note: Unfortunately, the native `crypto.randomUUID()` is not consistently available in all native web views PlumbBuddy may display on all platforms. However, `gateway.uuid4()` will *always* work.*
 
 Finally, bridged UI gateways provide the following events unique to bridged UIs:
 * `dataReceived`: dispatched whenever a mod or another component with a reference to this bridged UI sends data to it
 
 ***Important**: If **UI Bridge Dev Mode** is enabled, WebView2 Dev Tools in Windows will be accessible via the F12 key and access to the bridged UI tab via Safari Web Inspector will be granted in macOS.*
-
-[^1]: Unfortunately, the native `crypto.randomUUID` is not consistently available in all native web views PlumbBuddy may display on all platforms. However, this function will *always* work.
