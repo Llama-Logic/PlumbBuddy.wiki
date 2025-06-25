@@ -67,10 +67,10 @@ The data passed to handlers of this event are instances of the `RelationalDataSt
 ## Properties
 | Property | Description |
 |-|-|
-| `error_code` (`int`)<br />`errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
-| `error_message` (`str`) | `errorMessage` (`String`) | Gets the message of the error if one was raised; otherwise, `None`/`null`
-| `execution_time` ([`timedelta`](https://docs.python.org/3.7/library/datetime.html?highlight=timedelta#datetime.timedelta)) | `executionSeconds` (`Number`) | Gets the duration of time for which the query was executing
-| `extended_error_code` (`int`) | `extendedErrorCode` (`Number`) |  Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html#extrc); `-1` if another type of error occured; otherwise, `0`
-| `query_id` (`str`) | `queryId` (`String`) | Gets the UUID which was assigned to the query when execute was called on the connection
-| `record_sets` (`Sequence[RelationalDataStorageQueryRecordSet]`) | `recordSets` (`Array<RelationalDataStorageQueryRecordSet>`) | Gets the record sets resulting from the query
-| `tag` (`str`) | `tag` (`String`) | Gets the tag string if one was provided when execute was called on the connection; otherwise, `None`/`null`
+| Python: `error_code` (`int`)<br />Bridged UI: `errorCode` (`Number`) | Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html); `-1` if another type of error occured; otherwise, `0`
+| Python: `error_message` (`str`)<br />Bridged UI: `errorMessage` (`String`) | Gets the message of the error if one was raised; otherwise, `None`/`null`
+| Python: `execution_time` ([`timedelta`](https://docs.python.org/3.7/library/datetime.html?highlight=timedelta#datetime.timedelta))<br />Bridged UI: `executionSeconds` (`Number`) | Gets the duration of time for which the query was executing
+| Python: `extended_error_code` (`int`)<br />Bridged UI: `extendedErrorCode` (`Number`) |  Gets the SQLite error code raised by the query (see: https://www.sqlite.org/rescode.html#extrc); `-1` if another type of error occured; otherwise, `0`
+| Python: `query_id` (`str`)<br />Bridged UI: `queryId` (`String`) | Gets the UUID which was assigned to the query when execute was called on the connection
+| Python: `record_sets` (`Sequence[RelationalDataStorageQueryRecordSet]`)<br />Bridged UI: `recordSets` (`Array<RelationalDataStorageQueryRecordSet>`) | Gets the record sets resulting from the query
+| Python: `tag` (`str`)<br />Bridged UI: `tag` (`String`) | Gets the tag string if one was provided when execute was called on the connection; otherwise, `None`/`null`
