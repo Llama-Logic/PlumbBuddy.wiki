@@ -128,3 +128,16 @@ Other mods can leverage understanding of these agreements to great potential.
 RDS databases are SQLite databases behind the scenes.
 This means they have its `BINARY` data type for use in columns and query parameters.
 The `execute` method of `RelationalDataStorage` and the individual column values in instances of `RelationalDataStorageQueryRecordSet` will account for your desire to store and work with binary data automatically and efficiently so long as you observe the proper in-language paradigm when specifying it. In Python, this means providing and expecting the [`bytes`](https://docs.python.org/3.7/library/stdtypes.html#bytes) type, and in a bridged UI, the [`Uint8Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) type.
+
+## How Save-Specific Databases are Stored
+Inside the save files themselves, of course, under their own custom resource type: `0x5263aa84`.
+Each time the game is saved, PlumbBuddy packs up all the save-specific database files, puts them in a ZIP file, and stuffs them into the save file.
+This keeps them strongly tied to the saved game, ensuring not only save slot but also *temporal integrity*.
+
+If you ever suspect you need to diagnose a problem with a save-specific database outside of the game, you can do that using just two tools: [Sims 4 Studio](https://sims4studio.com/) and [DB Browser for SQLite](https://sqlitebrowser.org/):
+1. open the save file in Sims 4 Studio
+2. find the **Save-Specific Relational Data Storage** resource and click **Export**
+3. extract the RDS database you want to examine from the ZIP file exported by S4S
+4. open the database in DB Browser for SQLite
+
+![](s4s_rds_extraction.gif)
