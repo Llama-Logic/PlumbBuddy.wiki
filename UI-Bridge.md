@@ -53,7 +53,7 @@ def request_bridged_ui_continuation(bridged_ui, fault):
         return
     
     if isinstance(fault, PlumbBuddyNotConnectedError):
-        # uh oh, Brittney shut down PlumbBuddy — maybe ask her to start it again?
+        # uh oh, the player shut down PlumbBuddy — maybe ask her to start it again?
         return
     
     if isinstance(fault, ScriptModNotFoundError):
@@ -65,7 +65,7 @@ def request_bridged_ui_continuation(bridged_ui, fault):
         return
     
     if isinstance(fault, PlayerDeniedRequestError):
-        # what you do here is up to you, but Brittney told PlumbBuddy not to show your bridged UI
+        # what you do here is up to you, but the player told PlumbBuddy not to show your bridged UI
         return
     
     if isinstance(fault, InvalidHostNameError):
@@ -97,7 +97,7 @@ def look_up_bridged_ui_continuation(bridged_ui, fault):
         return
     
     if isinstance(fault, PlumbBuddyNotConnectedError):
-        # uh oh, Brittney shut down PlumbBuddy — maybe ask her to start it again?
+        # uh oh, the player shut down PlumbBuddy — maybe ask her to start it again?
         return
     
     # if we get here the request failed for some odd reason, but `fault` should be a big hint
@@ -133,6 +133,7 @@ The methods of events are:
 * `removeListener`: accepts a single `function`, attempting to remove it from the list of callbacks for the event, returning a `bool` to indicate whether that occurred or not
 
 The gateway has the following methods, mirroring the ones available to script mods:
+* `getRelationalDataStorage`: returns a `RelationalDataStorage`
 * `lookUpBridgedUi`: when awaited, either returns a `BridgedUi` or throws `BridgedUiNotFoundError`
 * `requestBridgedUi`: when awaited, either returns a `BridgedUi` or throws `ScriptModNotFoundError`, `IndexNotFoundError`, `PlayerDeniedRequestError`, or `InvalidHostNameError`
 
@@ -141,8 +142,12 @@ Bridged UIs can get references to themselves and call their own methods, such as
 
 In addition, the gateway in a bridged UI provides the following methods:
 * `announce`: accepts a single parameter of any type (as long as it can legally be passed to [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)), dispatching the `announcement` event on all references to the bridged UI
+* `foregroundGame`: causes PlumbBuddy to attempt bring the game to the foreground of the user's desktop, which will work if it, itself, in the foreground
+* `uuid4`: generates a random UUID [^1]
 
 Finally, bridged UI gateways provide the following events unique to bridged UIs:
 * `dataReceived`: dispatched whenever a mod or another component with a reference to this bridged UI sends data to it
 
 ***Important**: If **UI Bridge Dev Mode** is enabled, WebView2 Dev Tools in Windows will be accessible via the F12 key and access to the bridged UI tab via Safari Web Inspector will be granted in macOS.*
+
+[^1]: Unfortunately, the native `crypto.randomUUID` is not consistently available in all native web views PlumbBuddy may display on all platforms. However, this function will *always* work.
