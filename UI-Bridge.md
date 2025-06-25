@@ -19,8 +19,11 @@ except ModuleNotFoundError:
 ```
 
 Interacting with a bridged UI requires an instance of the `BridgedUi` class, for which there are two methods of the `gateway` object: one to request that a bridged UI be displayed *-and-* one to attempt to look up one that is *already* being displayed.
+Both of these methods return an `Eventual[BridgedUI]` (see: [Asynchronous Utilities](Asynchronous-Utilities)).
 
-`gateway.request_bridged_ui` accepts the following parameters:
+## `gateway.request_bridged_ui`
+
+### Parameters
 * `script_mod` (`str`) - the script mod from which to load the bridged UI
   * this can be `None` only when in **UI Bridge Dev Mode** in order to pass a full system path or URL to `ui_root`)
   * `__file__` is sufficient to indicate the script mod from which to load the bridged UI if you intend to load it from the same script mod file in which your Python is currently running, PlumbBuddy will figure that out; 
@@ -33,72 +36,90 @@ Interacting with a bridged UI requires an instance of the `BridgedUi` class, for
 * `request_reason` (`str`) - the reason the party is making the request, to be presented to the player
 * `tab_name` (`str`) - the name of the tab for the bridged UI in PlumbBuddy's interface if the request is approved
 * `tab_icon_path` (`str`) - (optional) a path to an icon to be displayed on the bridged UI's tab in PlumbBuddy's interface, inside the `.ts4script` file, relative to `ui_root`
+* `host_name` (`str`) - (optional) the host name for the simulated web server to use when displaying your bridged UI, which matters to common browser services like local storage and IndexedDB (this will be your UI's `unique_id` if ommitted)
+
+### Example
 ```python
-from plumbbuddy_proxy.api import gateway
+from plumbbuddy_proxy.api import gateway, PlumbBuddyNotConnectedError, ScriptModNotFoundError, IndexNotFoundError, PlayerDeniedRequestError, InvalidHostNameError
+from plumbbuddy_proxy.asynchronous import await_for
 from uuid import uuid4
 
-eventual_bridged_ui = gateway.request_bridged_ui(__file__, 'online-banking-ui', uuid4(), 'SNBank', 'Your Sim used the Online Banking Interation on a computer.', 'Online Banking', 'snb_online_banking_logo.png')
+@await_for(gateway.request_bridged_ui(__file__, 'online-banking-ui', uuid4(), 'SNBank', 'Your Sim used the Online Banking Interation on a computer.', 'Online Banking', 'snb_online_banking_logo.png'))
+def request_bridged_ui_continuation(bridged_ui, fault):
+    if bridged_ui:
+        # yay, now you can do things with your bridged UI!
+        return
+    
+    if isinstance(fault, PlumbBuddyNotConnectedError):
+        # uh oh, Brittney shut down PlumbBuddy — maybe ask her to start it again?
+        return
+    
+    if isinstance(fault, ScriptModNotFoundError):
+        # might want to double check your `script_mod` argument OR make sure you have UI Bridge Dev Mode enabled if you're trying to use it
+        return
+    
+    if isinstance(fault, IndexNotFoundError):
+        # PlumbBuddy looked for an "index.html" at the location indicated by combining `script_mod` and `ui_root` and came up with zilch
+        return
+    
+    if isinstance(fault, PlayerDeniedRequestError):
+        # what you do here is up to you, but Brittney told PlumbBuddy not to show your bridged UI
+        return
+    
+    if isinstance(fault, InvalidHostNameError):
+        # hey now, follow the rules for DNS host names, pal
+        return
+    
+    # if we get here the request failed for some odd reason, but `fault` should be a big hint
 ```
 
-`gateway.lookup_bridged_ui` accepts the following parameters:
+## `gateway.lookup_bridged_ui`
+
+### Parameters
 * `unique_id` (`UUID`) - the UUID for the tab of the bridged UI
+
+### Example
 ```python
+from plumbbuddy_proxy.api import gateway, PlumbBuddyNotConnectedError, BridgedUiNotFoundError
 from plumbbuddy_proxy.api import gateway
 from uuid import UUID
 
-eventual_bridged_ui = gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b'))
-```
-
-Either way you're trying to get a bridged UI reference, you need to provide callbacks to the `Eventual[BridgedUi]` the gateway handed back:
-```python
-from plumbbuddy_proxy.api import PlumbBuddyNotConnectedError, ScriptModNotFoundError, IndexNotFoundError, PlayerDeniedRequestError, BridgedUiNotFoundError
-
-def result_callback(bridged_ui):
-    # bridged_ui is the actual reference, might want to put that somewhere for safekeeping!
-    pass
-
-def fault_callback(fault):
+@await_for(gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b')))
+def look_up_bridged_ui_continuation(bridged_ui, fault):
+    if bridged_ui:
+        # cool, the bridged UI was already loaded — maybe call .focus on it?
+        return
+    
+    if isinstance(fault, BridgedUiNotFoundError):
+        # alright, totally normal, the UI's not loaded — maybe the next step is to request it?
+        return
+    
     if isinstance(fault, PlumbBuddyNotConnectedError):
-        # whoops, Brittney shutdown PlumbBuddy while the game was running
-        pass
-    elif isinstance(fault, ScriptModNotFoundError):
-        # couldn't find the script mod file you wanted to load that bridged UI from
-        pass
-    elif isinstance(fault, IndexNotFoundError):
-        # couldn't find "index.html" inside the script mod file and at the UI root path you indicated
-        pass
-    elif isinstance(fault, PlayerDeniedRequestError):
-        # Brittney decided to click the cancel button on that confirmation dialog, sorry
-        pass
-    elif isinstance(fault, BridgedUiNotFoundError):
-        # your look-up didn't yield any currently loaded bridged UIs
-        pass
-    else
-        # ???
-        pass
-
-eventual_bridged_ui.then(result_callback, fault_callback)
+        # uh oh, Brittney shut down PlumbBuddy — maybe ask her to start it again?
+        return
+    
+    # if we get here the request failed for some odd reason, but `fault` should be a big hint
 ```
 
-Once you have a bridged UI reference, there are three methods available to you:
+## Methods
 * `close`: closes the bridged UI in PlumbBuddy
 * `focus`: focuses the bridged UI in PlumbBuddy
 * `send_data`: accepts a single parameter of `Any` type (must be something which can legally be passed to [json.dumps](https://docs.python.org/3.7/library/json.html#json.dumps)), sending it to the bridged UI
   
-Bridged UI references also have two events:
+## Events
 * `announcement` (`Event[Any]`): dispatched whenever the bridged UI makes an announcement to send data to mods or other components
 * `destroyed`  (`Event[None]`): dispatched whenever the bridged UI has been unloaded (whether because a mod or component has closed it, or the player has)
 
 Here's an example of an announcement being handled:
 ```python
-def _on_online_banking_ui_announcement(announcement):
+@listen_for(_bridged_ui.announcement)
+def _handle_bridged_ui_announcement(announcement):
     # a JavaScript object like { type: 'account_transfer' } is going to come across as a dict
     if announcement['type'] == 'account_transfer':
         # move that money around
         pass
-
-_bridged_ui.announcement.add_listener(_on_online_banking_ui_announcement)
 ```
+For more details about Events, see [Asynchronous Utilities](Asynchronous-Utilities).
 
 # Use within Bridged UIs
 Bridged UIs have their own gateway instances (`window.gateway`) injected by the native web view into their pages as they're loaded.
@@ -111,7 +132,7 @@ The methods of events are:
 
 The gateway has the following methods, mirroring the ones available to script mods:
 * `lookUpBridgedUi`: when awaited, either returns a `BridgedUi` or throws `BridgedUiNotFoundError`
-* `requestBridgedUi`: when awaited, either returns a `BridgedUi` or throws `ScriptModNotFoundError`, `IndexNotFoundError`, or `PlayerDeniedRequestError`
+* `requestBridgedUi`: when awaited, either returns a `BridgedUi` or throws `ScriptModNotFoundError`, `IndexNotFoundError`, `PlayerDeniedRequestError`, or `InvalidHostNameError`
 
 `BridgedUi` references within bridged UIs are identical to those within script mods, except that all members use camelCase instead of lower_snake_case.
 Bridged UIs can get references to themselves and call their own methods, such as to close themselves.
