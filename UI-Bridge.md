@@ -114,6 +114,7 @@ def look_up_bridged_ui_continuation(bridged_ui, fault):
 * `destroyed`  (`Event[None]`): dispatched whenever the bridged UI has been unloaded (whether because a mod or component has closed it, or the player has)
 
 Here's an example of an announcement being handled:
+
 ```python
 @listen_for(_bridged_ui.announcement)
 def _handle_bridged_ui_announcement(announcement):
@@ -122,6 +123,7 @@ def _handle_bridged_ui_announcement(announcement):
         # move that money around
         pass
 ```
+
 For more details about Events, see [Asynchronous Utilities](Asynchronous-Utilities).
 
 # Use within Bridged UIs
