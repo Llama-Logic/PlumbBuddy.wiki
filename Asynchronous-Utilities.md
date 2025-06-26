@@ -45,10 +45,10 @@ Just decorate your continuation with it, passing the `Eventual` to it:
 ```python
 from plumbbuddy_proxy.api import gateway
 from plumbbuddy_proxy.asynchronous import await_for
-from uuid import uuid4
+from uuid import UUID
 
-@await_for(gateway.request_bridged_ui(__file__, 'online-banking-ui', uuid4(), 'SNBank', 'Your Sim used the Online Banking Interation on a computer.', 'Online Banking', 'snb_online_banking_logo.png'))
-def request_bridged_ui_continuation(bridged_ui, fault):
+@await_for(gateway.look_up_bridged_ui(UUID('df837abf-54ef-431b-b946-8ab9fc4fbf7b')))
+def look_up_bridged_ui_continuation(bridged_ui, fault):
     # have a look at bridged_ui and fault to see what to do next
     pass
 ```
