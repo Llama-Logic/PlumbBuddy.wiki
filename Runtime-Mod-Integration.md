@@ -10,6 +10,11 @@ The global manifest is a snippet PlumbBuddy makes available to mods primarily ou
 It is altered whenever the player installs, updates, or removes a mod while the game is not running.
 The full description of the contents of the snippet are available in [the Llama Logic Packages library documentation](https://llama-logic.github.io/LlamaLogic/packages/LlamaLogic.Packages.Models.GlobalManifest.GlobalModsManifestModel.html).
 
+# Mod Localization Look Up
+[Mod Localization Look Up](Mod-Localization-Look-Up) allows both script mods and [bridged UIs](UI-Bridge) to look up *effective* string table resource entries by LOCKEY and locale.
+This system is load order and platform / file system aware, and will produce only entries that were not overriden.
+It *is not* able to retrieve localization from game resources such as the base game, packs, or kits.
+
 # Relational Data Storage
 [Relational Data Storage](Relational-Data-Storage) provides script mods (and [bridged UIs](UI-Bridge)) with robust, persistent access to native relational databases, enabling them to store, query, and manage structured data using standard SQL.
 This system is designed for mods that require more complex data handling than what is feasible with in-memory structures or ad hoc file persistence, without burdening creators with file management, save file manipulation, and most importantly slowing down the simulation.
