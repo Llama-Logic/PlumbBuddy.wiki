@@ -2,6 +2,8 @@ Mod Localization Look Up allows both script mods and [bridged UIs](UI-Bridge) to
 This system is load order and platform / file system aware, and will produce only entries that were not overriden.
 It *is not* able to retrieve localization from game resources such as the base game, packs, or kits.
 
+*Mod Localization Look Up is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
+
 # Look Up Method
 The method is made available to both script mods and bridged UIs by the `gateway` object.
 
