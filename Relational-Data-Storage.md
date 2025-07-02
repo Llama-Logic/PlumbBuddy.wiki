@@ -139,5 +139,3 @@ If you ever suspect you need to diagnose a problem with a save-specific database
 2. find the **Save-Specific Relational Data Storage** resource and click **Export**
 3. extract the RDS database you want to examine from the ZIP file exported by S4S
 4. open the database in DB Browser for SQLite
-
-![](s4s_rds_extraction.gif)
