@@ -162,8 +162,8 @@ Finally, bridged UI gateways provide the following events unique to bridged UIs:
 # Intercepted Requests
 There are a number of paths, requests for which PlumbBuddy will intercept and perform a look-up on the bridged UI's behalf.
 
-## `/game-environment/resources/${fullTgi}`
-Requests to this path will produce the `application/octet-stream` data for any mod or game resource that PlumbBuddy has on file, which includes *all* resources in mod packages but only raw STBLs from the game.
+## Raw Resources
+Requests to `/game-environment/resources/${fullTgi}` will produce the `application/octet-stream` data for any mod or game resource that PlumbBuddy has on file, which includes *all* resources in mod packages but only raw STBLs from the game.
 
-## `/game-environment/screenshots/${fileName}`
-Requests to this path will produce the `image/png` data for the screenshot at that location in the player's `Screenshots` folder.
+## Screenshots
+Requests to `/game-environment/screenshots/${fileName}` will produce the `image/png` data for the screenshot at that location in the player's `Screenshots` folder.
