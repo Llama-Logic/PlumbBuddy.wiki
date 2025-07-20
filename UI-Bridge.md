@@ -40,6 +40,7 @@ Both of these methods return an `Eventual[BridgedUI]` (see: [Asynchronous Utilit
 * `tab_name` (`str`) - the name of the tab for the bridged UI in PlumbBuddy's interface if the request is approved
 * `tab_icon_path` (`str`) - (optional) a path to an icon to be displayed on the bridged UI's tab in PlumbBuddy's interface, inside the `.ts4script` file, relative to `ui_root`
 * `host_name` (`str`) - (optional) the host name for the simulated web server to use when displaying your bridged UI, which matters to common browser services like local storage and IndexedDB (this will be your UI's `unique_id` if ommitted)
+* `layers` (`Sequence[dict]`) - (optional) a sequence of dictionaries, each expected to contain `script_mod` and `ui_root` keys with values like the parameters of this function, which will indicate that contents of multiple bridged UIs are to be layered, one on top of another, for purposes of reusing JavaScript logic and assets
 
 ### Example
 ```python
@@ -157,3 +158,12 @@ Finally, bridged UI gateways provide the following events unique to bridged UIs:
 * `screenshotsChanged`: dispatched whenever the contents of the Screenshots folder in the player's The Sims 4 folder is altered
 
 ***Important**: If **UI Bridge Dev Mode** is enabled, WebView2 Dev Tools in Windows will be accessible via the F12 key and access to the bridged UI tab via Safari Web Inspector will be granted in macOS.*
+
+# Intercepted Requests
+There are a number of paths, requests for which PlumbBuddy will intercept and perform a look-up on the bridged UI's behalf.
+
+## `/game-environment/resources/${fullTgi}`
+Requests to this path will produce the `application/octet-stream` data for any mod or game resource that PlumbBuddy has on file, which includes *all* resources in mod packages but only raw STBLs from the game.
+
+## `/game-environment/screenshots/${fileName}`
+Requests to this path will produce the `image/png` data for the screenshot at that location in the player's `Screenshots` folder.
