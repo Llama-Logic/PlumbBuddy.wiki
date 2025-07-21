@@ -77,7 +77,7 @@ def request_bridged_ui_continuation(bridged_ui, fault):
     # if we get here the request failed for some odd reason, but `fault` should be a big hint
 ```
 
-## `gateway.lookup_bridged_ui`
+## `gateway.look_up_bridged_ui`
 
 ### Parameters
 * `unique_id` (`UUID`) - the UUID for the tab of the bridged UI
