@@ -139,3 +139,47 @@ If you ever suspect you need to diagnose a problem with a save-specific database
 2. find the **Save-Specific Relational Data Storage** resource and click **Export**
 3. extract the RDS database you want to examine from the ZIP file exported by S4S
 4. open the database in DB Browser for SQLite
+
+# Alternatives
+Using RDS for simple data storage is overkill.
+It's asynhronous, requires that the player is actively running PlumbBuddy, and ferries queries and results between processes.
+If you're just keeping track of the player's preferences or settings, why press handkerchiefs with a steamroller?
+
+## Lot 51 Core Library `SaveBasedConfig`
+Why use `SaveBasedConfig` over RDS?
+* The arbitrary data you need to store is not excessive in size
+* You have no need of complex query logic involving your data
+* You'd prefer not to require PlumbBuddy as a dependency for your mod
+
+How to use `SaveBasedConfig`:
+1. Add [Lot 51 Core Library](https://lot51.cc/mods/core-library) as a documented dependency of your mod so that players know they need it for your mod
+2. Add logic to your script mod to utilize `SaveBasedConfig`, for example:
+   ```python
+   from lot51_core.utils.log import Logger
+   from lot51_core.utils.paths import get_mod_root
+   from lot51_core.utils.save_based_config import SaveBasedConfig
+
+   logger = Logger("NameOfYourMod", get_mod_root(__file__, depth=2), "my_mod.log", version="1.0")
+   config = SaveBasedConfig('NameOfYourConfig', logger)
+   
+   # do this before using your config
+   config.load()
+
+   # do this to commit the state of your config to the save game protobuf
+   config.save()
+
+   # this is how you set a value (this should handle anything you'd want to save in a script mod, but for those interested, it needs to be legal to pass to pickle.dumps)
+   config.set('NameOfKey', 'SomeValue')
+   config.set('NameOfAnotherKey', 42)
+
+   # you can also set this way if you want to immediately save it
+   config.set_hard('NameOfImmediatelySavedKey', 'NAO')
+
+   # to get a value, you can just
+   will_be_some_value = config.get('NameOfKey')
+
+   # but it's probably smarter to
+   will_be_42 = config.get('NameOfAnotherKey', 73)
+   # this is telling Core Library that you prefer to get 73 if NameOfAnotherKey hasn't been set yet
+   ```
+   *See: [pickle.dumps](https://docs.python.org/3.7/library/pickle.html#pickle.dumps)*
