@@ -106,7 +106,7 @@ gateway.getGamepad(0).disconnected.addListener(handleGamepadDisconnected);
 ## Gamepad Events
 | Event | Parameter Type | Description
 |-|-|-
-| `disconnected` | `Gamepad` | Gets the event which is dispatched when the gamepad has been disconnected
+| `disconnected` | `Gamepad` | The event which is dispatched when the gamepad has been disconnected
 | Python: `index_changed`<br />Bridged UI: `indexChanged` | `Gamepad` | The event which is dispatched when the gamepad's index according to the gateway has changed
 
 # Gamepad Buttons (`GamepadButton`)
