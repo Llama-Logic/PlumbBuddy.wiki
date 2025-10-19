@@ -31,7 +31,7 @@ if gateway.gamepad_count > 0:
 ```
 Bridged UIs:
 ```javascript
-if (gateway.gamepad_count > 0) {
+if (gateway.gamepadCount > 0) {
     doSomething();
 }
 ```
