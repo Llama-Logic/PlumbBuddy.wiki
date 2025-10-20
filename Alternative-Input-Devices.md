@@ -116,8 +116,8 @@ gateway.getGamepad(0).disconnected.addListener(handleGamepadDisconnected);
 # Gamepad Buttons (`GamepadButton`)
 Buttons are input actuators with only a binary state: pressed or not pressed.
 The following named buttons are supported:
-* `A`
-* `B`
+* `A` (X on a PlayStation controller will map to this)
+* `B` (Circle on a PlayStation controller will map to this)
 * `Back`
 * `DPadDown`
 * `DPadLeft`
@@ -129,8 +129,8 @@ The following named buttons are supported:
 * `RightBumper`
 * `RightStick`
 * `Start`
-* `X`
-* `Y`
+* `X` (Square on a PlayStation controller will map to this)
+* `Y` (Triangle on a PlayStation controller will map to this)
 
 ## Gamepad Button Properties
 | Property | Type | Description
