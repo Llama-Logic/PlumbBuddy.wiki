@@ -4,7 +4,7 @@ The features this enables in turn are listed below.
 
 # Alternative Input Devices
 [Alternative Input Devices](Alternative-Input-Devices) (AID) provides script mods (and [bridged UIs](UI-Bridge)) with access to standards-compliant gamepads connected to the player's computer, via either USB or Bluetooth.
-They can get the current status of any connected gamepads, be notified when any gamepads' input actuators change state, and be notified when the player connects or disconnects a gamepad. Additionally, they can control the gamepad's somatosensory output, if it supports that.
+They can get the current status of any connected gamepads, be notified when any gamepads' input actuators change state, and be notified when the player connects or disconnects a gamepad. Additionally, they can control a gamepad's somatosensory output, if it supports that.
 
 # Asynchronous Utilities
 [Asyncronous Utilities](Asynchronous-Utilities) allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4 and to subscibe to be notified of various events occurring if/when they do.
