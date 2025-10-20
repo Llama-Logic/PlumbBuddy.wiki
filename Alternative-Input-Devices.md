@@ -9,14 +9,15 @@ _**Important**: Don't forget the players may not have PlumbBuddy installed or ru
 ```python
 try:
     from plumbbuddy_proxy.api import gateway
-    if gateway.is_connected:
-        get_gamepad = getattr(gateway, 'get_gamepad', None)
-        if callable(get_gamepad):
-            pass # the player has PlumbBuddy 1.7 or later installed and running, and RMI is enabled
+
+    get_gamepad = getattr(gateway, 'get_gamepad', None)
+    if callable(get_gamepad):
+        if gateway_isconnected:
+            pass # the player has PlumbBuddy 1.7 or later installed, RMI is enabled, and PlumbBuddy is running
         else:
-            pass # the player has a version of PlumbBuddy prior to 1.7 and they will need to update it for it to support AID
+            pass # the player has PlumbBuddy 1.7 or later installed, RMI is enabled, but PlumbBuddy is NOT running
     else:
-        pass # the player has PlumbBuddy, but it's not running
+        pass # the player has a version of PlumbBuddy prior to 1.7 and they will need to update it for it to support AID
 except ModuleNotFoundError:
     pass # the player either does not have PlumbBuddy or has disabled RMI in PlumbBuddy's Settings
 ```
