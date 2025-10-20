@@ -9,7 +9,6 @@ _**Important**: Don't forget the players may not have PlumbBuddy installed or ru
 ```python
 try:
     from plumbbuddy_proxy.api import gateway
-
     get_gamepad = getattr(gateway, 'get_gamepad', None)
     if callable(get_gamepad):
         if gateway_isconnected:
