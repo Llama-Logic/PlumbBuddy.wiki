@@ -147,7 +147,8 @@ Bridged UIs can get references to themselves and call their own methods, such as
 In addition, the gateway in a bridged UI provides the following methods:
 * `announce`: accepts a single parameter of any type (as long as it can legally be passed to [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)), dispatching the `announcement` event on all references to the bridged UI
 * `foregroundGame`: causes PlumbBuddy to attempt bring the game to the foreground of the user's desktop, which will work if it, itself, in the foreground
-* `listScreenshots`: when awaited, returns an array of objects each describing a screenshot currently in the player's The Sims 4 folder's Screenshots folder
+* `getScreenshotDetails`: accepts a single parameter that is the name of a screenshot currently in the player's The Sims 4 Screenshots folder and when awaited, returns an object describing the screenshot, including file system characteristics and metadata encoded into it by the game
+* `listScreenshots`: when awaited, returns an array of strings each the name of a screenshot currently in the player's The Sims 4 folder's Screenshots folder
 * `openUrl`: causes PlumbBuddy to launch a URL passed by the bridged UI in the player's chosen web browser
 * `uuid4`: generates a random UUID
   
