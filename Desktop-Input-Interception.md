@@ -37,7 +37,7 @@ Once PlumbBuddy attempts to intercept key events on a Mac, macOS will prompt the
 ## Mods are limited to nine concurrent keys at most
 Multiple mods can be intercepting the same key, but only nine unique keys can be being intercepted concurrently.
 
-# Gateway
+# Desktop Input Interception Gateway members
 ## Properties
 | Property | Type | Description
 |-|-|-
