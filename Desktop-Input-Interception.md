@@ -10,7 +10,7 @@ try:
     from plumbbuddy_proxy.api import gateway
     start_intercepting_keys = getattr(gateway, 'start_intercepting_keys', None)
     if callable(start_intercepting_keys):
-        if gateway_isconnected:
+        if gateway.is_connected:
             pass # the player has PlumbBuddy 1.7.30 or later installed, RMI is enabled, and PlumbBuddy is running
         else:
             pass # the player has PlumbBuddy 1.7.30 or later installed, RMI is enabled, but PlumbBuddy is NOT running

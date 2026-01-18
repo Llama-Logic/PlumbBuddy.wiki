@@ -11,7 +11,7 @@ try:
     from plumbbuddy_proxy.api import gateway
     get_gamepad = getattr(gateway, 'get_gamepad', None)
     if callable(get_gamepad):
-        if gateway_isconnected:
+        if gateway.is_connected:
             pass # the player has PlumbBuddy 1.7 or later installed, RMI is enabled, and PlumbBuddy is running
         else:
             pass # the player has PlumbBuddy 1.7 or later installed, RMI is enabled, but PlumbBuddy is NOT running
