@@ -41,7 +41,7 @@ Multiple mods can be intercepting the same key, but only nine unique keys can be
 ## Properties
 | Property | Type | Description
 |-|-|-
-| `intercepting_keys` | `Sequence[str]` | Gets the keys that are currently being intercepted by PlumbBuddy (note: the keys have been passed to [`casefold`](https://docs.python.org/3.7/library/stdtypes.html?highlight=casefold#str.casefold))
+| `intercepting_keys` | `Sequence[str]` | Gets the keys that are currently being intercepted by PlumbBuddy
 
 ## Methods
 The `Eventual` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
@@ -59,17 +59,6 @@ The `Event` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
 | `key_up_intercepted` | `str` | The event which is dispatched when the intercepted key is released by the player while The Sims 4 is in the foreground
 
 # Technical Notes & Reference
-## It is wise to ignore case when comparing keys
-PlumbBuddy will accept keys in any case, but it may also report keys to mods in a variety of cases.
-To avoid being caught out by case inequality, we suggest that you use [`casefold`](https://docs.python.org/3.7/library/stdtypes.html?highlight=casefold#str.casefold) when comparing keys, for example:
-```python
-@listen_for(gateway.key_down_intercepted)
-def handle_key_down_intercepted(key: str):
-    if key and key.casefold() == 'k':
-        # the player has press the K key
-        pass
-```
-
 ## Key interception reference counting
 Whenever PlumbBuddy accepts a request to start intercepting a key, the reference count for that key is incremented by `1` *and* if that reference count is now `1`, PlumbBuddy will begin to intercept the key.
 Subsequent requests to intercept that key will just continue to increment the reference count.
