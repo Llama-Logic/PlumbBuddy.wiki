@@ -54,6 +54,7 @@ The `Eventual` type is a part of [Asynchronous Utilities](Asynchronous-Utilities
 The `Event` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
 | Event | Parameter Type | Description
 |-|-|-
+| `intercepting_keys_changed` | `Sequence[str]` | The event which is dispatched when the set of keys currently being intercepted has changed
 | `key_down_intercepted` | `str` | The event which is dispatched when the intercepted key is pressed by the player while The Sims 4 is in the foreground
 | `key_up_intercepted` | `str` | The event which is dispatched when the intercepted key is released by the player while The Sims 4 is in the foreground
 
