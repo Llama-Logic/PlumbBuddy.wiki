@@ -47,8 +47,8 @@ Multiple mods can be intercepting the same key, but only nine unique keys can be
 The `Eventual` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
 | Method | Return Type | Description
 |-|-|-
-| `start_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to start keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
-| `stop_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to stop keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
+| `start_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to start keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
+| `stop_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to stop keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
 
 ## Events
 The `Event` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
