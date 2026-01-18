@@ -9,6 +9,9 @@ They can get the current status of any connected gamepads, be notified when any 
 # Asynchronous Utilities
 [Asyncronous Utilities](Asynchronous-Utilities) allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4 and to subscibe to be notified of various events occurring if/when they do.
 
+# Desktop Input Interception
+[Desktop Input Interception](Desktop-Input-Interception) (DII) provides script mods with the ability to monitor keystrokes made by the player when The Sims 4 is the foreground app.
+
 # Global Manifest
 The global manifest is a snippet PlumbBuddy makes available to mods primarily outlining the manifest mods which are installed.
 It is altered whenever the player installs, updates, or removes a mod while the game is not running.

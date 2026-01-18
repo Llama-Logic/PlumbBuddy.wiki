@@ -4,7 +4,7 @@ They can get the current status of any connected gamepads, be notified when any 
 *AID is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
 
 # Reminder about Using the Gateway from Script Mods
-_**Important**: Don't forget that players may not have PlumbBuddy installed or running!_
+_**Important**: Don't forget that players may not have PlumbBuddy 1.7 or later installed or running!_
 
 ```python
 try:
