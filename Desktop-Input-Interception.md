@@ -8,8 +8,8 @@ _**Important**: Don't forget that players may not have PlumbBuddy 1.7.30 or late
 ```python
 try:
     from plumbbuddy_proxy.api import gateway
-    get_gamepad = getattr(gateway, 'start_intercepting_keys', None)
-    if callable(get_gamepad):
+    start_intercepting_keys = getattr(gateway, 'start_intercepting_keys', None)
+    if callable(start_intercepting_keys):
         if gateway_isconnected:
             pass # the player has PlumbBuddy 1.7.30 or later installed, RMI is enabled, and PlumbBuddy is running
         else:
