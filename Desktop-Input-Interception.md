@@ -41,22 +41,22 @@ Multiple mods can be intercepting the same key, but only nine unique keys can be
 ## Properties
 | Property | Type | Description
 |-|-|-
-| `intercepting_keys` | `Sequence[str]` | Gets the keys that are currently being intercepted by PlumbBuddy
+| `intercepting_keys` | `Sequence[DesktopInputKey]` | Gets the keys that are currently being intercepted by PlumbBuddy
 
 ## Methods
 The `Eventual` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
 | Method | Return Type | Description
 |-|-|-
-| `start_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to start keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
-| `stop_intercepting_keys` | `Eventual[Dict[str, int]]` | Submits a request to stop keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
+| `start_intercepting_keys` | `Eventual[Dict[DesktopInputKey, int]]` | Submits a request to start keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
+| `stop_intercepting_keys` | `Eventual[Dict[DesktopInputKey, int]]` | Submits a request to stop keystroke monitoring with the specified `keys` (a sequence of strings), returning a dictionary of integers (return codes) keyed by strings (one result for each key requested; a table of integers and their meanings is in the Reference section below)
 
 ## Events
 The `Event` type is a part of [Asynchronous Utilities](Asynchronous-Utilities).
 | Event | Parameter Type | Description
 |-|-|-
-| `intercepting_keys_changed` | `Sequence[str]` | The event which is dispatched when the set of keys currently being intercepted has changed
-| `key_down_intercepted` | `str` | The event which is dispatched when the intercepted key is pressed by the player while The Sims 4 is in the foreground
-| `key_up_intercepted` | `str` | The event which is dispatched when the intercepted key is released by the player while The Sims 4 is in the foreground
+| `intercepting_keys_changed` | `Sequence[DesktopInputKey]` | The event which is dispatched when the set of keys currently being intercepted has changed
+| `key_down_intercepted` | `DesktopInputKey` | The event which is dispatched when the intercepted key is pressed by the player while The Sims 4 is in the foreground
+| `key_up_intercepted` | `DesktopInputKey` | The event which is dispatched when the intercepted key is released by the player while The Sims 4 is in the foreground
 
 # Technical Notes & Reference
 ## Key interception reference counting
@@ -72,8 +72,13 @@ PlumbBuddy keeps track of the current state of all keys based on these events in
 While mods will be notified about intercepted key state changes, PlumbBuddy does not prevent the game from *also* getting these events.
 Keep in mind that the game will continue to react to keystrokes as it normally would, and what could happen if the game mode changes or UI dialogs are shown to players, and consider checking for these circumstances when listening to gateway DII events.
 
-## Key names
-The key names are standardized on the US ANSI layout and keys which are typically used by the operating system or the game for flow control are not available. The available keys are:
+## DesktopInputKey enum
+The key names are standardized on the US ANSI layout and keys which are typically used by the operating system or the game for flow control are not available.
+The enum is available for import from the PlumbBuddy proxy:
+```python
+from plumbbuddy_proxy.api import DesktopInputKey
+```
+The available keys are:
 * Backspace
 * Enter
 * Space
