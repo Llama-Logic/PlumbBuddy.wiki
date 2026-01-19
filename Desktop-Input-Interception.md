@@ -78,7 +78,7 @@ The enum is available for import from the PlumbBuddy proxy:
 ```python
 from plumbbuddy_proxy.api import DesktopInputKey
 ```
-The available keys are:
+The available values of the enum are:
 * Backspace
 * Enter
 * Space
