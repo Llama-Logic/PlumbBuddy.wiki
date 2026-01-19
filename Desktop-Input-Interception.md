@@ -3,7 +3,7 @@ Desktop Input Interception (DII) provides script mods with the ability to monito
 *DII is a part of [Runtime Mod Integration](Runtime-Mod-Integration).*
 
 # Reminder about Using the Gateway from Script Mods
-_**Important**: Don't forget that players may not have PlumbBuddy 1.7.30 or later installed or running!_
+_**Important**: Don't forget that players may not have PlumbBuddy 1.7.31 or later installed or running!_
 
 ```python
 try:
@@ -11,11 +11,11 @@ try:
     start_intercepting_keys = getattr(gateway, 'start_intercepting_keys', None)
     if callable(start_intercepting_keys):
         if gateway.is_connected:
-            pass # the player has PlumbBuddy 1.7.30 or later installed, RMI is enabled, and PlumbBuddy is running
+            pass # the player has PlumbBuddy 1.7.31 or later installed, RMI is enabled, and PlumbBuddy is running
         else:
-            pass # the player has PlumbBuddy 1.7.30 or later installed, RMI is enabled, but PlumbBuddy is NOT running
+            pass # the player has PlumbBuddy 1.7.31 or later installed, RMI is enabled, but PlumbBuddy is NOT running
     else:
-        pass # the player has a version of PlumbBuddy prior to 1.7.30 and they will need to update it for it to support DII
+        pass # the player has a version of PlumbBuddy prior to 1.7.31 and they will need to update it for it to support DII
 except ModuleNotFoundError:
     pass # the player either does not have PlumbBuddy or has disabled RMI in PlumbBuddy's Settings
 ```
