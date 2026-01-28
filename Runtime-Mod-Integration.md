@@ -9,6 +9,9 @@ They can get the current status of any connected gamepads, be notified when any 
 # Asynchronous Utilities
 [Asyncronous Utilities](Asynchronous-Utilities) allow script mods to perform long-running or complex operations without blocking the simulation thread in The Sims 4 and to subscibe to be notified of various events occurring if/when they do.
 
+# Deployment
+[Deployment](Deployment) allows script mods to determine details about the version of PlumbBuddy with which they're dealing, including its semantic version and build mode.
+
 # Desktop Input Interception
 [Desktop Input Interception](Desktop-Input-Interception) (DII) provides script mods with the ability to monitor keystrokes made by the player when The Sims 4 is the foreground app.
 
